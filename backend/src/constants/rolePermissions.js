@@ -1,0 +1,34 @@
+const ROLES = require("./roles");
+const PERMISSIONS = require("./permissions");
+
+const ROLE_PERMISSIONS = Object.freeze({
+    [ROLES.ADMIN]: Object.freeze([
+        PERMISSIONS.MANAGE_ORGANIZATION,
+        PERMISSIONS.MANAGE_MEMBERS,
+        PERMISSIONS.SCHEDULE_INTERVIEW,
+        PERMISSIONS.INVITE_CANDIDATE,
+        PERMISSIONS.CREATE_ASSESSMENT
+    ]),
+
+    [ROLES.RECRUITER]: Object.freeze([
+        PERMISSIONS.SCHEDULE_INTERVIEW,
+        PERMISSIONS.INVITE_CANDIDATE
+    ]),
+
+    [ROLES.INTERVIEWER]: Object.freeze([
+        PERMISSIONS.CREATE_ASSESSMENT,
+        PERMISSIONS.CONDUCT_INTERVIEW,
+        PERMISSIONS.USE_AI_COPILOT,
+        PERMISSIONS.SUBMIT_EVALUATION
+    ]),
+
+    [ROLES.CANDIDATE]: Object.freeze([
+        PERMISSIONS.SUBMIT_CODE
+    ]),
+
+    [ROLES.PLATFORM_OPERATOR]: Object.freeze([
+        PERMISSIONS.MONITOR_PLATFORM
+    ])
+});
+
+module.exports = ROLE_PERMISSIONS;
