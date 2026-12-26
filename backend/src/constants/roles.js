@@ -1,9 +1,9 @@
 const ROLES = Object.freeze({
-    ADMIN: "admin",
+    PLATFORM_ADMIN: "platform_admin",
+    COMPANY_ADMIN: "company_admin",
     RECRUITER: "recruiter",
     INTERVIEWER: "interviewer",
-    CANDIDATE: "candidate",
-    PLATFORM_OPERATOR: "platform_operator"
+    CANDIDATE: "candidate"
 });
 
 module.exports = ROLES;
