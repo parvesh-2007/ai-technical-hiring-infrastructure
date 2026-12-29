@@ -4,9 +4,13 @@ require("dotenv").config();
 const config = require("./src/config/env");
 const connectDB = require("./src/config/database");
 const app = require("./src/app");
+const { checkAuthConfig } = require("./src/utils/jwt");
 
 const startServer = async () => {
     try {
+        // Validate JWT configuration before starting the server
+        checkAuthConfig();
+
         await connectDB();
 
         app.listen(config.port, () => {
